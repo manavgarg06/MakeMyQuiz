@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MakeMyQuiz | Active Question</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Bricolage Grotesque (Headlines), JetBrains Mono (Labels), Work Sans (Body) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800;900&amp;family=JetBrains+Mono:wght@500&amp;family=Work+Sans:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#3c4a45",
+                    "tertiary-fixed": "#ffdad9",
+                    "inverse-primary": "#48ddbc",
+                    "primary-fixed": "#6bfad8",
+                    "inverse-on-surface": "#f1f1ef",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#002019",
+                    "on-surface": "#1a1c1b",
+                    "on-background": "#1a1c1b",
+                    "on-tertiary-fixed-variant": "#763033",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#001e31",
+                    "surface-container-low": "#f4f4f2",
+                    "surface-tint": "#006b58",
+                    "on-secondary-fixed-variant": "#004b72",
+                    "tertiary-container": "#ffbbba",
+                    "on-tertiary-container": "#893f41",
+                    "inverse-surface": "#2f3130",
+                    "primary": "#006b58",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#006251",
+                    "secondary-container": "#7dc5fe",
+                    "surface-container": "#eeeeec",
+                    "background": "#f9f9f7",
+                    "surface-container-highest": "#e2e3e1",
+                    "outline-variant": "#bbcac4",
+                    "on-secondary-container": "#00517b",
+                    "primary-container": "#50e3c2",
+                    "tertiary-fixed-dim": "#ffb3b2",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#dadad8",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#3d050b",
+                    "secondary": "#006495",
+                    "surface-container-high": "#e8e8e6",
+                    "surface-bright": "#f9f9f7",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e2e3e1",
+                    "on-primary-fixed-variant": "#005142",
+                    "outline": "#6c7a75",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#cbe6ff",
+                    "tertiary": "#934749",
+                    "secondary-fixed-dim": "#90cdff",
+                    "surface": "#f9f9f7",
+                    "primary-fixed-dim": "#48ddbc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "container-padding": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Bricolage Grotesque"],
+                    "headline-lg-mobile": ["Bricolage Grotesque"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-md": ["Work Sans"],
+                    "headline-lg": ["Bricolage Grotesque"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                    "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                    "label-sm": ["13px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                    "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Expressive Sketchmorphism Utilities */
+        .sketch-border {
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            border-width: 2px;
+        }
+        .sketch-border-alt {
+            border-radius: 15px 225px 15px 255px/255px 15px 225px 15px;
+            border-width: 2px;
+        }
+        .marker-texture {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(0,0,0,0.03) 4px, rgba(0,0,0,0.03) 8px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopAppBar (From JSON - Keeping identity, but this is a focused task so ideally minimal, adhering to rigid rule) -->
+<header class="bg-surface dark:bg-inverse-surface border-b-2 border-on-surface/5 dark:border-on-surface-variant/10 shadow-[4px_4px_0px_0px_rgba(0,107,88,0.15)] fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-variation-settings: 'FILL' 1;">brush</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black italic text-primary dark:text-inverse-primary drop-shadow-[3px_3px_0px_theme(colors.secondary-container)]">MakeMyQuiz</h1>
+</div>
+<div class="flex gap-4">
+<!-- Replacing settings with 'close' to reinforce the task-focused nature of an active quiz -->
+<button class="text-on-surface-variant dark:text-outline hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas (Fluid Grid with Intentional Asymmetry) -->
+<main class="flex-1 mt-16 pt-8 pb-12 px-margin-mobile md:px-margin-desktop w-full max-w-5xl mx-auto flex flex-col relative">
+<!-- Timer Scribble Area -->
+<div class="flex justify-center mb-8 relative z-10">
+<div class="relative w-24 h-24 flex items-center justify-center transform rotate-2">
+<!-- Messy background sketch -->
+<div class="absolute inset-0 bg-tertiary-container rounded-full opacity-30 transform -translate-x-1 translate-y-1 sketch-border"></div>
+<svg class="absolute inset-0 w-full h-full transform -rotate-90 drop-shadow-[2px_2px_0px_theme(colors.error-container)]" viewbox="0 0 100 100">
+<!-- Background sketchy circle -->
+<circle class="text-outline-variant opacity-40" cx="50" cy="50" fill="none" r="44" stroke="currentColor" stroke-width="2" style="stroke-linecap: round; stroke-dasharray: 6 8;"></circle>
+<!-- Active timer progress (Scribble stroke) -->
+<circle id="timer-circle" class="text-error" cx="50" cy="50" fill="none" r="44" stroke="currentColor" stroke-width="5" style="stroke-linecap: round; stroke-dasharray: 276; stroke-dashoffset: 0; filter: drop-shadow(0px 2px 0px rgba(0,0,0,0.1));"></circle>
+</svg>
+<!-- Timer Text -->
+<span id="timer-text" class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface z-10 tracking-tighter">--</span>
+</div>
+</div>
+<!-- Game State Banner (e.g. Waiting for players to answer) -->
+<div id="game-status-banner" class="text-center font-label-sm text-outline mb-4 uppercase tracking-widest hidden animate-pulse">
+  Waiting for other players...
+</div>
+</div>
+<!-- The Question Card ("Paper tossed on desk") -->
+<div class="relative w-full mb-8 z-20">
+<!-- "Tape" or "Paperclip" accent -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 w-16 h-6 bg-secondary/20 rotate-[-3deg] shadow-sm z-30"></div>
+<div class="bg-surface-container-lowest sketch-border border-on-surface p-container-padding md:p-10 shadow-[6px_6px_0px_0px_theme(colors.secondary-container)] transform -rotate-1 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full marker-texture opacity-30 pointer-events-none"></div>
+<h2 id="question-text" class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-xl md:text-headline-xl text-on-surface text-center leading-tight">
+                    Loading question...
+                </h2>
+</div>
+</div>
+<!-- MCQ Options Grid -->
+<div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter w-full max-w-4xl mx-auto z-20 mb-8">
+  <!-- Dynamic options will be injected here -->
+</div>
+
+<!-- Explanation Container -->
+<div id="explanation-container" class="w-full max-w-4xl mx-auto mb-12 hidden z-20">
+  <div class="bg-surface-container-low p-6 sketch-border border-primary scribble-shadow rotate-p1 relative">
+    <div class="absolute -top-2 -left-4 w-12 h-4 bg-secondary/20 rotate-12 z-10"></div>
+    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">Explanation</h3>
+    <p id="explanation-text" class="font-body-md text-body-md text-on-surface-variant">Explanation details here...</p>
+  </div>
+</div>
+
+<!-- Progress Bar at bottom of Canvas -->
+<div id="progress-container" class="mt-auto pt-8 w-full max-w-md mx-auto flex flex-col items-center gap-3">
+<span id="progress-text" class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Question -- of --</span>
+<div class="w-full h-5 bg-surface-container-highest sketch-border border-on-surface/30 overflow-hidden relative shadow-[inset_1px_1px_3px_rgba(0,0,0,0.1)]">
+<!-- "Marker filling in" progress -->
+<div id="progress-bar-fill" class="h-full bg-primary border-r-2 border-on-surface relative transition-all duration-300" style="width: 0%;">
+<!-- Marker streak details -->
+<div class="absolute inset-0 marker-texture opacity-20"></div>
+<!-- Jagged leading edge hack -->
+<div class="absolute right-0 top-0 bottom-0 w-2 bg-primary transform translate-x-1 rotate-3 skew-y-12"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar SUPPRESSED: This is a Task-Focused linear flow screen -->
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const roomId = urlParams.get('roomId');
+  const token = localStorage.getItem('quiz_token');
+
+  if (!roomId || !token) {
+    alert('Invalid room session. Redirecting to home.');
+    window.location.href = '/';
+  }
+
+  let currentUserId = null;
+  let currentQuestionId = null;
+  let currentQuestionIndex = -1;
+  let timeQuestionStarted = null;
+  let selectedOptionId = null;
+  let hasSubmitted = false;
+  let timerDuration = 30;
+
+  // Initialize socket
+  const socket = io({
+    auth: { token }
+  });
+
+  // Fetch authentication info
+  async function initUser() {
+    try {
+      const meRes = await fetch('/api/auth/me', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const meData = await meRes.json();
+      if (!meRes.ok) throw new Error();
+      currentUserId = meData.data._id;
+    } catch (err) {
+      alert('Authentication failed. Redirecting to home.');
+      window.location.href = '/';
+    }
+  }
+
+  // Handle clicking on an option
+  function handleOptionClick(optionId) {
+    if (hasSubmitted) return;
+    
+    selectedOptionId = optionId;
+    hasSubmitted = true;
+    
+    const timeTaken = Math.round((Date.now() - timeQuestionStarted) / 1000);
+    
+    // Highlight the selected option
+    const activeBtn = document.getElementById(`option-${optionId}`);
+    if (activeBtn) {
+      activeBtn.classList.remove('bg-surface-container-lowest', 'shadow-[4px_4px_0px_0px_theme(colors.primary-container)]');
+      activeBtn.classList.add('bg-primary-container/20', 'border-primary', 'shadow-[4px_4px_0px_0px_theme(colors.primary-fixed)]');
+    }
+
+    // Disable all options visually
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(btn => {
+      btn.classList.add('opacity-75');
+      btn.style.pointerEvents = 'none';
+    });
+
+    // Show status banner
+    const statusBanner = document.getElementById('game-status-banner');
+    statusBanner.innerText = 'Answer submitted! Waiting for other players...';
+    statusBanner.classList.remove('hidden');
+
+    // Emit answer via sockets
+    socket.emit('quiz:answer', {
+      roomId,
+      questionId: currentQuestionId,
+      optionId,
+      timeTaken
+    });
+  }
+
+  // Render options inside the grid dynamically
+  function renderOptions(options) {
+    const grid = document.getElementById('options-grid');
+    grid.innerHTML = '';
+    
+    options.forEach((opt, idx) => {
+      const letter = opt.optionId; // 'A', 'B', 'C', 'D'
+      const borderClass = idx % 2 === 0 ? 'sketch-border-alt' : 'sketch-border';
+      const rotationClass = idx === 1 ? 'rotate-[0.5deg]' : idx === 2 ? '-rotate-[0.5deg]' : '';
+      const hoverRotate = idx === 0 ? 'group-hover:rotate-6' : idx === 1 ? 'group-hover:-rotate-3' : idx === 2 ? 'group-hover:rotate-12' : 'group-hover:-rotate-6';
+      
+      const btn = document.createElement('button');
+      btn.id = `option-${letter}`;
+      btn.dataset.option = letter;
+      btn.className = `option-btn group relative w-full text-left p-4 md:p-6 bg-surface-container-lowest ${borderClass} border-on-surface shadow-[4px_4px_0px_0px_theme(colors.primary-container)] hover:shadow-[6px_6px_0px_0px_theme(colors.primary-fixed)] hover:-translate-y-1 hover:bg-primary-container/10 transition-all duration-200 flex items-center gap-4 transform ${rotationClass}`;
+      
+      btn.innerHTML = `
+        <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center bg-surface border-2 border-on-surface rounded-full shadow-[2px_2px_0px_0px_theme(colors.outline-variant)] group-hover:bg-primary-fixed group-hover:text-on-primary-fixed ${hoverRotate} transition-all">
+          <span class="font-headline-lg-mobile text-headline-lg-mobile font-bold">${letter}</span>
+        </div>
+        <span class="option-text font-body-md text-body-md text-on-surface">${opt.text}</span>
+      `;
+      
+      btn.addEventListener('click', () => handleOptionClick(letter));
+      grid.appendChild(btn);
+    });
+  }
+
+  // Socket: Join room on load
+  socket.on('connect', () => {
+    socket.emit('room:join', { roomId });
+  });
+
+  let countdownInterval = null;
+
+  // Socket: Quiz starting countdown
+  socket.on('quiz:starting', (data) => {
+    if (countdownInterval) clearInterval(countdownInterval);
+    
+    document.getElementById('game-status-banner').classList.add('hidden');
+    document.getElementById('explanation-container').classList.add('hidden');
+    document.getElementById('options-grid').innerHTML = '';
+    document.getElementById('timer-text').innerText = '--';
+    document.getElementById('timer-circle').style.strokeDashoffset = '0';
+    document.getElementById('progress-text').innerText = 'Starting...';
+
+    let timeLeft = data.startsIn || 3;
+    document.getElementById('question-text').innerText = `Game starting in ${timeLeft}...`;
+    
+    countdownInterval = setInterval(() => {
+      timeLeft--;
+      if (timeLeft > 0) {
+        document.getElementById('question-text').innerText = `Game starting in ${timeLeft}...`;
+      } else {
+        clearInterval(countdownInterval);
+        document.getElementById('question-text').innerText = `Get ready!`;
+      }
+    }, 1000);
+  });
+
+  // Socket: New question broadcast
+  socket.on('quiz:question', (data) => {
+    currentQuestionId = data.question.questionId;
+    currentQuestionIndex = data.questionIndex;
+    timerDuration = data.timerSeconds;
+    timeQuestionStarted = Date.now();
+    selectedOptionId = null;
+    hasSubmitted = false;
+
+    // Reset UI banners
+    document.getElementById('game-status-banner').classList.add('hidden');
+    document.getElementById('explanation-container').classList.add('hidden');
+
+    // Update text
+    document.getElementById('question-text').innerText = data.question.text;
+    
+    // Render the options
+    renderOptions(data.question.options);
+
+    // Update progress
+    document.getElementById('progress-text').innerText = `Question ${data.questionIndex + 1} of ${data.total}`;
+    const percentage = ((data.questionIndex + 1) / data.total) * 100;
+    document.getElementById('progress-bar-fill').style.width = `${percentage}%`;
+
+    // Reset timer progress
+    document.getElementById('timer-text').innerText = timerDuration;
+    document.getElementById('timer-circle').style.strokeDashoffset = '0';
+  });
+
+  // Socket: Timer updates
+  socket.on('quiz:timer_tick', (data) => {
+    if (data.questionId !== currentQuestionId) return;
+    document.getElementById('timer-text').innerText = data.secondsLeft;
+    
+    // Animate SVGRing
+    const strokeDash = 276;
+    const offset = strokeDash * (1 - (data.secondsLeft / timerDuration));
+    document.getElementById('timer-circle').style.strokeDashoffset = offset;
+  });
+
+  // Socket: Question ended (answers revealed)
+  socket.on('quiz:question_end', (data) => {
+    if (data.questionId !== currentQuestionId) return;
+
+    // Disable all options pointer clicks
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(btn => {
+      btn.style.pointerEvents = 'none';
+      btn.classList.remove('hover:-translate-y-1', 'hover:bg-primary-container/10');
+    });
+
+    // Reveal correct option in green
+    const correctBtn = document.getElementById(`option-${data.correctOptionId}`);
+    if (correctBtn) {
+      correctBtn.className = correctBtn.className
+        .replace(/shadow-\[.*?\]/g, '')
+        .replace(/bg-\S+/g, '')
+        .replace(/border-\S+/g, '');
+      correctBtn.classList.add('bg-primary-container/30', 'border-primary', 'shadow-[6px_6px_0px_0px_theme(colors.primary-container)]');
+      
+      const letterBox = correctBtn.querySelector('div');
+      letterBox.classList.add('bg-primary', 'text-on-primary');
+    }
+
+    // Highlight user's incorrect choice in red if incorrect
+    if (selectedOptionId && selectedOptionId !== data.correctOptionId) {
+      const wrongBtn = document.getElementById(`option-${selectedOptionId}`);
+      if (wrongBtn) {
+        wrongBtn.className = wrongBtn.className
+          .replace(/shadow-\[.*?\]/g, '')
+          .replace(/bg-\S+/g, '')
+          .replace(/border-\S+/g, '');
+        wrongBtn.classList.add('bg-error-container/20', 'border-error', 'shadow-[6px_6px_0px_0px_theme(colors.error-container)]');
+        
+        const letterBox = wrongBtn.querySelector('div');
+        letterBox.classList.add('bg-error', 'text-on-error');
+      }
+    }
+
+    // Update & show explanation card
+    document.getElementById('explanation-text').innerText = data.explanation;
+    document.getElementById('explanation-container').classList.remove('hidden');
+
+    // Show banner message
+    const banner = document.getElementById('game-status-banner');
+    banner.innerText = 'Revealing answer... Next question starting soon!';
+    banner.classList.remove('hidden');
+  });
+
+  // Socket: Quiz finished completely
+  socket.on('quiz:completed', (data) => {
+    // Hide timer & explanation card
+    document.querySelector('.w-24.h-24').parentElement.classList.add('hidden');
+    document.getElementById('game-status-banner').classList.add('hidden');
+    document.getElementById('explanation-container').classList.add('hidden');
+    document.getElementById('progress-container').classList.add('hidden');
+
+    const mainContainer = document.querySelector('main');
+    
+    // Sort final leaderboard entries
+    const leaderboard = data.finalLeaderboard || [];
+    const top3 = leaderboard.slice(0, 3);
+    const others = leaderboard.slice(3);
+
+    // Build the results dashboard
+    mainContainer.innerHTML = `
+      <div class="w-full max-w-3xl mx-auto flex flex-col items-center gap-8 py-6">
+        <h1 class="font-headline-xl text-headline-xl md:text-5xl spray-font text-primary drop-shadow-[4px_4px_0px_theme(colors.secondary-container)] text-center leading-none">
+          Quiz Completed!
+        </h1>
+        
+        <!-- Podium for Top 3 Players -->
+        <div class="flex items-end justify-center gap-4 w-full pt-10 pb-6 border-b-2 border-outline-variant/30">
+          <!-- Podium Rank 2 (Silver) -->
+          <div class="flex flex-col items-center w-1/3">
+            ${top3[1] 
+              ? `<div class="w-16 h-16 rounded-full bg-surface-container-high border-2 border-on-surface flex items-center justify-center font-bold text-lg mb-2 shadow-sm">
+                   ${top3[1].name.substring(0,1).toUpperCase()}
+                 </div>
+                 <div class="font-body-md font-bold text-center truncate max-w-full">${top3[1].name}</div>
+                 <div class="text-primary font-bold text-sm">${top3[1].score} pts</div>`
+              : `<div class="w-16 h-16 rounded-full border-2 border-dashed border-outline-variant/40 flex items-center justify-center text-outline-variant mb-2">-</div>
+                 <div class="font-body-md text-outline-variant text-sm">Empty</div>`
+            }
+            <div class="w-full bg-surface-container-high sketch-border border-on-surface h-24 mt-2 flex items-center justify-center font-bold text-on-surface-variant">
+              🥈 Silver
+            </div>
+          </div>
+
+          <!-- Podium Rank 1 (Gold) -->
+          <div class="flex flex-col items-center w-1/3">
+            <span class="material-symbols-outlined text-amber-500 text-4xl animate-bounce mb-1" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+            ${top3[0] 
+              ? `<div class="w-20 h-20 rounded-full bg-primary-container border-2 border-primary flex items-center justify-center font-black text-xl mb-2 shadow-[4px_4px_0px_0px_rgba(0,107,88,0.15)]">
+                   ${top3[0].name.substring(0,1).toUpperCase()}
+                 </div>
+                 <div class="font-body-md font-bold text-center truncate max-w-full text-primary">${top3[0].name}</div>
+                 <div class="text-primary font-bold text-base">${top3[0].score} pts</div>`
+              : `<div class="w-20 h-20 rounded-full border-2 border-dashed border-outline-variant/40 flex items-center justify-center text-outline-variant mb-2">-</div>
+                 <div class="font-body-md text-outline-variant text-sm">Empty</div>`
+            }
+            <div class="w-full bg-primary-container sketch-border border-primary h-36 mt-2 flex items-center justify-center font-bold text-primary">
+              🏆 Gold
+            </div>
+          </div>
+
+          <!-- Podium Rank 3 (Bronze) -->
+          <div class="flex flex-col items-center w-1/3">
+            ${top3[2] 
+              ? `<div class="w-14 h-14 rounded-full bg-surface-container-low border-2 border-on-surface flex items-center justify-center font-bold text-base mb-2 shadow-sm">
+                   ${top3[2].name.substring(0,1).toUpperCase()}
+                 </div>
+                 <div class="font-body-md font-bold text-center truncate max-w-full">${top3[2].name}</div>
+                 <div class="text-primary font-bold text-sm">${top3[2].score} pts</div>`
+              : `<div class="w-14 h-14 rounded-full border-2 border-dashed border-outline-variant/40 flex items-center justify-center text-outline-variant mb-2">-</div>
+                 <div class="font-body-md text-outline-variant text-sm">Empty</div>`
+            }
+            <div class="w-full bg-surface-container-low sketch-border border-on-surface h-16 mt-2 flex items-center justify-center font-bold text-on-surface-variant">
+              🥉 Bronze
+            </div>
+          </div>
+        </div>
+        
+        <!-- Leaderboard Table/List for All Other Players -->
+        ${others.length > 0 
+          ? `<div class="w-full bg-surface sketch-border scribble-shadow p-6 mt-4 rotate-p1">
+               <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4">Other Standings</h3>
+               <div class="space-y-3">
+                 ${others.map((entry, index) => `
+                   <div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+                     <span class="font-body-md text-body-md font-bold text-on-surface-variant">
+                       #${index + 4} ${entry.name}
+                     </span>
+                     <span class="font-label-sm text-label-sm font-semibold text-primary">
+                       ${entry.score} pts
+                     </span>
+                   </div>
+                 `).join('')}
+               </div>
+             </div>`
+          : ''
+        }
+
+        <!-- Game Stats Box -->
+        <div class="grid grid-cols-2 gap-4 w-full mt-4">
+          <div class="bg-surface-container-low p-4 sketch-border border-outline rotate-m1 flex flex-col items-center">
+            <span class="font-label-sm text-label-sm text-outline-variant uppercase">Players</span>
+            <span class="font-headline-lg text-headline-lg text-primary font-black mt-1">${data.stats?.totalParticipants || 0}</span>
+          </div>
+          <div class="bg-surface-container-low p-4 sketch-border border-outline rotate-p1 flex flex-col items-center">
+            <span class="font-label-sm text-label-sm text-outline-variant uppercase">Avg Score</span>
+            <span class="font-headline-lg text-headline-lg text-primary font-black mt-1">${data.stats?.averageScore || 0} pts</span>
+          </div>
+        </div>
+
+        <button onclick="window.location.href='/'" class="mt-8 px-8 py-4 bg-primary text-on-primary font-headline-lg-mobile text-headline-lg-mobile text-xl uppercase sketch-border scribble-shadow hover:bg-primary-fixed hover:text-on-primary-fixed transition-all hover:scale-105 active:scale-95">
+          Exit Quiz
+        </button>
+      </div>
+    `;
+  });
+
+  // Start Initialization
+  initUser();
+</script>
+</body></html>

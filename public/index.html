@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MakeMyQuiz - AI-Powered Quiz Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@500&amp;family=Work+Sans:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#3c4a45",
+                      "tertiary-fixed": "#ffdad9",
+                      "inverse-primary": "#48ddbc",
+                      "primary-fixed": "#6bfad8",
+                      "inverse-on-surface": "#f1f1ef",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#002019",
+                      "on-surface": "#1a1c1b",
+                      "on-background": "#1a1c1b",
+                      "on-tertiary-fixed-variant": "#763033",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#001e31",
+                      "surface-container-low": "#f4f4f2",
+                      "surface-tint": "#006b58",
+                      "on-secondary-fixed-variant": "#004b72",
+                      "tertiary-container": "#ffbbba",
+                      "on-tertiary-container": "#893f41",
+                      "inverse-surface": "#2f3130",
+                      "primary": "#006b58",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#006251",
+                      "secondary-container": "#7dc5fe",
+                      "surface-container": "#eeeeec",
+                      "background": "#f9f9f7",
+                      "surface-container-highest": "#e2e3e1",
+                      "outline-variant": "#bbcac4",
+                      "on-secondary-container": "#00517b",
+                      "primary-container": "#50e3c2",
+                      "tertiary-fixed-dim": "#ffb3b2",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#dadad8",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#3d050b",
+                      "secondary": "#006495",
+                      "surface-container-high": "#e8e8e6",
+                      "surface-bright": "#f9f9f7",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e2e3e1",
+                      "on-primary-fixed-variant": "#005142",
+                      "outline": "#6c7a75",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#cbe6ff",
+                      "tertiary": "#934749",
+                      "secondary-fixed-dim": "#90cdff",
+                      "surface": "#f9f9f7",
+                      "primary-fixed-dim": "#48ddbc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "gutter": "16px",
+                      "container-padding": "24px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-xl": [
+                              "Bricolage Grotesque"
+                      ],
+                      "headline-lg-mobile": [
+                              "Bricolage Grotesque"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Work Sans"
+                      ],
+                      "headline-lg": [
+                              "Bricolage Grotesque"
+                      ]
+              },
+              "fontSize": {
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .doodle-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236c7a75' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .scribble-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0, 107, 88, 0.3), 6px 6px 0px 0px rgba(125, 197, 254, 0.2);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .scribble-shadow:hover {
+            transform: translate(-2px, -2px) rotate(-1deg);
+            box-shadow: 6px 6px 0px 0px rgba(0, 107, 88, 0.4), 8px 8px 0px 0px rgba(125, 197, 254, 0.3);
+        }
+        .marker-bleed {
+            position: absolute;
+            inset: 0;
+            background-color: var(--tw-colors-primary-container);
+            opacity: 0.3;
+            transform: translate(4px, 4px);
+            z-index: -1;
+            border-radius: inherit;
+        }
+        .ink-border {
+            border: 2px solid var(--tw-colors-on-surface);
+            border-radius: 8px 255px 15px 225px / 255px 5px 225px 15px;
+        }
+        .ai-highlight {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .ai-highlight::after {
+            content: '';
+            position: absolute;
+            left: -5px;
+            right: -5px;
+            top: -2px;
+            bottom: -2px;
+            background-color: var(--tw-colors-primary-container);
+            z-index: -1;
+            transform: rotate(-2deg);
+            border-radius: 4px 10px 4px 10px;
+            opacity: 0.8;
+            border: 2px solid var(--tw-colors-primary);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased doodle-bg min-h-screen flex flex-col pt-16 pb-20 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface dark:bg-inverse-surface border-b-2 border-on-surface/5 dark:border-on-surface-variant/10 shadow-[4px_4px_0px_0px_rgba(0,107,88,0.15)]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-variation-settings: 'FILL' 1;">brush</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-black italic text-primary dark:text-inverse-primary drop-shadow-[3px_3px_0px_theme(colors.secondary-container)]">MakeMyQuiz</span>
+</div>
+<div class="flex items-center gap-4 hidden md:flex">
+<nav class="flex gap-6">
+<a class="font-label-sm text-label-sm text-primary dark:text-inverse-primary font-bold hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all px-3 py-2 rounded -rotate-1 scale-95 transition-transform duration-100" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all px-3 py-2 rounded" href="#">Lobby</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all p-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-outline">account_circle</span>
+</button>
+<button class="hover:bg-primary-container/20 dark:hover:bg-primary/20 transition-all p-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-outline">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-12 gap-12 relative overflow-hidden">
+<!-- Hero Section -->
+<div class="text-center max-w-3xl relative z-10">
+<h1 class="font-headline-xl text-headline-xl md:text-[64px] md:leading-[1.1] font-extrabold text-on-surface mb-6 transform -rotate-1">
+<span class="ai-highlight text-primary">AI</span>-Powered<br/>Quiz Tagging
+            </h1>
+<p class="font-body-md text-body-md md:text-lg text-on-surface-variant mb-10 max-w-xl mx-auto">
+                Generate questions, challenge friends, and dominate the leaderboard with intelligent, hand-crafted quiz experiences.
+            </p>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+<button id="start-quiz-btn" class="group relative px-8 py-4 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider rounded-lg ink-border scribble-shadow transform rotate-1 w-full sm:w-auto overflow-hidden">
+<span class="relative z-10 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+                        Start a Quiz
+                    </span>
+<div class="absolute inset-0 bg-primary-container/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
+</button>
+<button id="join-room-btn" class="group relative px-8 py-4 bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider rounded-lg ink-border hover:bg-surface-variant transition-colors transform -rotate-1 w-full sm:w-auto">
+<span class="flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">meeting_room</span>
+                        Join a Room
+                    </span>
+<div class="marker-bleed"></div>
+</button>
+</div>
+</div>
+<!-- Decorative Floating Elements (Desktop) -->
+<div class="hidden md:block absolute top-1/4 left-10 transform -rotate-12 opacity-80 pointer-events-none">
+<div class="bg-secondary-container p-4 ink-border w-32 h-32 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-4xl text-on-secondary-container">lightbulb</span>
+<div class="absolute -top-2 -right-2 w-6 h-6 bg-tertiary rounded-full border-2 border-on-surface"></div>
+</div>
+</div>
+<div class="hidden md:block absolute bottom-1/4 right-10 transform rotate-6 opacity-80 pointer-events-none">
+<div class="bg-tertiary-container p-4 ink-border w-40 h-24 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container">psychology</span>
+<div class="absolute top-1/2 -left-3 w-8 h-2 bg-outline-variant transform -rotate-45"></div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-inverse-surface px-2 pb-safe h-20 border-t-2 border-on-surface/5 shadow-[0px_-4px_0px_0px_rgba(0,107,88,0.1)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-5 py-1 -rotate-2 scale-105 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline opacity-70 p-2 hover:opacity-100 transition-opacity" href="/lobby">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Lobby</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline opacity-70 p-2 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-sm text-label-sm mt-1">Rankings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline opacity-70 p-2 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+
+<!-- Guest Registration Modals -->
+<div id="name-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 backdrop-blur-sm hidden">
+  <div class="bg-surface-container-lowest p-8 border-2 border-on-surface shadow-[6px_6px_0px_0px_rgba(0,107,88,0.3)] w-full max-w-sm rotate-[0.5deg] rounded-lg relative">
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-6 text-center">What's your name?</h2>
+    <input type="text" id="display-name-input" class="w-full bg-transparent border-b-2 border-on-surface outline-none pb-2 text-on-surface font-body-md text-body-md text-center mb-6 focus:border-primary" placeholder="Scribbler" />
+    <button id="submit-name-btn" class="w-full py-3 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider rounded ink-border shadow-[4px_4px_0px_0px_rgba(0,107,88,0.2)]">
+      Enter Lobby
+    </button>
+  </div>
+</div>
+
+<div id="code-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 backdrop-blur-sm hidden">
+  <div class="bg-surface-container-lowest p-8 border-2 border-on-surface shadow-[6px_6px_0px_0px_rgba(0,107,88,0.3)] w-full max-w-sm -rotate-[0.5deg] rounded-lg relative">
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-6 text-center">Enter Room Code</h2>
+    <input type="text" id="room-code-input" class="w-full bg-transparent border-b-2 border-on-surface outline-none pb-2 text-on-surface font-body-md text-body-md text-center mb-6 focus:border-primary uppercase max-w-xs mx-auto block" placeholder="XK9P2M" maxlength="6" />
+    <button id="submit-code-btn" class="w-full py-3 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider rounded ink-border shadow-[4px_4px_0px_0px_rgba(0,107,88,0.2)]">
+      Join Game
+    </button>
+    <button id="cancel-code-btn" class="w-full mt-3 py-2 text-on-surface-variant font-label-sm text-label-sm uppercase">
+      Cancel
+    </button>
+  </div>
+</div>
+
+<script>
+  const nameModal = document.getElementById('name-modal');
+  const codeModal = document.getElementById('code-modal');
+  const displayNameInput = document.getElementById('display-name-input');
+  const roomCodeInput = document.getElementById('room-code-input');
+
+  let pendingAction = null; // 'start' or 'join'
+  let targetRoomCode = null;
+
+  document.getElementById('start-quiz-btn').addEventListener('click', async () => {
+    pendingAction = 'start';
+    const user = await checkAuth();
+    if (user) {
+      window.location.href = '/setup';
+    } else {
+      nameModal.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('join-room-btn').addEventListener('click', () => {
+    pendingAction = 'join';
+    codeModal.classList.remove('hidden');
+  });
+
+  document.getElementById('cancel-code-btn').addEventListener('click', () => {
+    codeModal.classList.add('hidden');
+  });
+
+  document.getElementById('submit-name-btn').addEventListener('click', async () => {
+    const name = displayNameInput.value.trim();
+    if (!name) return alert('Please enter a display name!');
+    
+    try {
+      const res = await fetch('/api/auth/guest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'Failed registration');
+      
+      localStorage.setItem('quiz_token', data.data.token);
+      nameModal.classList.add('hidden');
+      
+      if (pendingAction === 'start') {
+        window.location.href = '/setup';
+      } else if (pendingAction === 'join' && targetRoomCode) {
+        await executeJoinRoom(targetRoomCode);
+      }
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  document.getElementById('submit-code-btn').addEventListener('click', async () => {
+    const code = roomCodeInput.value.trim().toUpperCase();
+    if (code.length !== 6) return alert('Room code must be exactly 6 characters!');
+    
+    targetRoomCode = code;
+    codeModal.classList.add('hidden');
+    
+    const user = await checkAuth();
+    if (user) {
+      await executeJoinRoom(code);
+    } else {
+      nameModal.classList.remove('hidden');
+    }
+  });
+
+  async function checkAuth() {
+    const token = localStorage.getItem('quiz_token');
+    if (!token) return null;
+    try {
+      const res = await fetch('/api/auth/me', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return data.data;
+      }
+    } catch (e) {}
+    localStorage.removeItem('quiz_token');
+    return null;
+  }
+
+  async function executeJoinRoom(code) {
+    const token = localStorage.getItem('quiz_token');
+    try {
+      const res = await fetch('/api/rooms/join', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ code })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'Failed joining room');
+      
+      // Redirect to lobby with query params
+      window.location.href = `/lobby?roomId=${data.data.roomId}&code=${data.data.code}`;
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+</script>
+</body></html>

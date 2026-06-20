@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MakeMyQuiz - Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@500&amp;family=Work+Sans:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#3c4a45",
+                        "tertiary-fixed": "#ffdad9",
+                        "inverse-primary": "#48ddbc",
+                        "primary-fixed": "#6bfad8",
+                        "inverse-on-surface": "#f1f1ef",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#002019",
+                        "on-surface": "#1a1c1b",
+                        "on-background": "#1a1c1b",
+                        "on-tertiary-fixed-variant": "#763033",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001e31",
+                        "surface-container-low": "#f4f4f2",
+                        "surface-tint": "#006b58",
+                        "on-secondary-fixed-variant": "#004b72",
+                        "tertiary-container": "#ffbbba",
+                        "on-tertiary-container": "#893f41",
+                        "inverse-surface": "#2f3130",
+                        "primary": "#006b58",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#006251",
+                        "secondary-container": "#7dc5fe",
+                        "surface-container": "#eeeeec",
+                        "background": "#f9f9f7",
+                        "surface-container-highest": "#e2e3e1",
+                        "outline-variant": "#bbcac4",
+                        "on-secondary-container": "#00517b",
+                        "primary-container": "#50e3c2",
+                        "tertiary-fixed-dim": "#ffb3b2",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dadad8",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#3d050b",
+                        "secondary": "#006495",
+                        "surface-container-high": "#e8e8e6",
+                        "surface-bright": "#f9f9f7",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e2e3e1",
+                        "on-primary-fixed-variant": "#005142",
+                        "outline": "#6c7a75",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#cbe6ff",
+                        "tertiary": "#934749",
+                        "secondary-fixed-dim": "#90cdff",
+                        "surface": "#f9f9f7",
+                        "primary-fixed-dim": "#48ddbc"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        unit: "8px",
+                        gutter: "16px",
+                        "container-padding": "24px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "headline-xl": ["Bricolage Grotesque"],
+                        "headline-lg-mobile": ["Bricolage Grotesque"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-md": ["Work Sans"],
+                        "headline-lg": ["Bricolage Grotesque"]
+                    },
+                    fontSize: {
+                        "headline-xl": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "label-sm": ["13px", { lineHeight: "1.0", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Expressive Sketchmorphism Styles */
+        .sketch-border {
+            border: 2px solid transparent;
+            border-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M5,5 L95,8 L92,95 L8,92 Z" fill="none" stroke="%231a1c1b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>') 5 stretch;
+        }
+        .sketch-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(80, 227, 194, 0.4); /* primary-container */
+        }
+        .sketch-input-underline {
+            background-image: url('data:image/svg+xml;utf8,<svg width="100%" height="4" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,2 Q50,4 100,1" stroke="%231a1c1b" stroke-width="2" fill="none"/></svg>');
+            background-repeat: no-repeat;
+            background-position: bottom;
+            background-size: 100% 4px;
+        }
+        .marker-fill {
+            position: relative;
+            z-index: 1;
+        }
+        .marker-fill::before {
+            content: '';
+            position: absolute;
+            top: 2px; left: -2px; right: 2px; bottom: -2px;
+            background: #50e3c2; /* primary-container */
+            z-index: -1;
+            transform: rotate(-1deg);
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        .marker-fill:hover::before {
+            transform: rotate(1deg) scale(1.02);
+            background: #6bfad8; /* primary-fixed */
+        }
+        
+        /* Custom Radio & Range inputs */
+        input[type="radio"].sketch-radio {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #1a1c1b;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            outline: none;
+        }
+        input[type="radio"].sketch-radio:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 16px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23006b58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" fill="%2350e3c2"/></svg>');
+            background-size: contain;
+        }
+        
+        input[type="range"].sketch-range {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type="range"].sketch-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #006b58; /* primary */
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 2px 2px 0px 0px #50e3c2;
+        }
+        input[type="range"].sketch-range::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100%" height="4" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,2 Q50,4 100,1" stroke="%231a1c1b" stroke-width="2" fill="none"/></svg>');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface border-b-2 border-on-surface/5 shadow-[4px_4px_0px_0px_rgba(0,107,88,0.15)] md:px-margin-desktop">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="brush" data-weight="fill" style="font-variation-settings: 'FILL' 1;">brush</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black italic text-primary drop-shadow-[3px_3px_0px_theme(colors.secondary-container)] md:font-headline-lg md:text-headline-lg">MakeMyQuiz</span>
+</div>
+<div class="hidden md:flex gap-6">
+<a class="font-label-sm text-label-sm text-primary font-bold hover:bg-primary-container/20 transition-all p-2 rounded-lg -rotate-1 scale-95" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-primary-container/20 transition-all p-2 rounded-lg" href="#">Lobby</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-primary-container/20 transition-all p-2 rounded-lg" href="#">Rankings</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:bg-primary-container/20 transition-all p-2 rounded-lg" href="#">Profile</a>
+</div>
+<div class="flex gap-4">
+<button class="hover:bg-primary-container/20 p-2 rounded-full transition-all text-on-surface-variant"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></button>
+<button class="hover:bg-primary-container/20 p-2 rounded-full transition-all text-on-surface-variant"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow pt-24 pb-32 px-margin-mobile md:px-margin-desktop md:pb-16 flex justify-center items-start">
+<div class="w-full max-w-2xl mt-8 rotate-[0.5deg]">
+<!-- Setup Card -->
+<div class="bg-surface-container-lowest p-container-padding sketch-border sketch-shadow relative">
+<!-- Paper Clip Graphic -->
+<div class="absolute -top-4 -right-4 w-12 h-12 text-primary opacity-80 rotate-12">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"></path></svg>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-xl md:text-headline-xl mb-8 text-on-surface">Setup Quiz</h1>
+<form class="flex flex-col gap-8">
+<!-- Game Mode Selection -->
+<div class="flex flex-col gap-4">
+    <span class="font-label-sm text-label-sm text-on-surface-variant">Game Mode</span>
+    <div class="grid grid-cols-2 gap-4">
+        <label class="relative cursor-pointer">
+            <input checked class="peer sr-only" name="mode" type="radio" value="single"/>
+            <div class="p-4 border-2 border-on-surface rounded-lg peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:-rotate-1 transition-all hover:bg-surface-variant flex flex-col items-center text-center gap-2 min-h-[96px] justify-center">
+                <span class="material-symbols-outlined text-3xl">person</span>
+                <span class="font-body-md text-sm font-bold">Solo Walk</span>
+            </div>
+        </label>
+        <label class="relative cursor-pointer">
+            <input class="peer sr-only" name="mode" type="radio" value="multi"/>
+            <div class="p-4 border-2 border-on-surface rounded-lg peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:rotate-1 transition-all hover:bg-surface-variant flex flex-col items-center text-center gap-2 min-h-[96px] justify-center">
+                <span class="material-symbols-outlined text-3xl">groups</span>
+                <span class="font-body-md text-sm font-bold">Lobby Match</span>
+            </div>
+        </label>
+    </div>
+</div>
+<!-- Topic Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="topic">Topic / Subject</label>
+<input class="w-full bg-transparent border-none outline-none pb-2 text-on-surface font-body-md text-body-md sketch-input-underline focus:ring-0 placeholder:text-on-surface-variant/50" id="topic" placeholder="e.g., '90s Hip Hop, Quantum Physics...'" type="text"/>
+</div>
+<!-- Difficulty -->
+<div class="flex flex-col gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Difficulty Level</span>
+<div class="flex flex-wrap gap-6">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="sketch-radio" name="difficulty" type="radio" value="easy"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Easy Walk</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="sketch-radio" name="difficulty" type="radio" value="medium"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Brain Sweat</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="sketch-radio" name="difficulty" type="radio" value="hard"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Mind Melt</span>
+</label>
+</div>
+</div>
+<!-- Question Count Chips -->
+<div class="flex flex-col gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Number of Questions</span>
+<div class="flex gap-4">
+<label class="relative cursor-pointer">
+<input checked="" class="peer sr-only" name="count" type="radio" value="5"/>
+<div class="px-4 py-2 font-body-md text-body-md text-on-surface border-2 border-on-surface rounded-lg peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:-rotate-2 transition-all hover:bg-surface-variant">
+                                    5 Qs
+                                </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="peer sr-only" name="count" type="radio" value="10"/>
+<div class="px-4 py-2 font-body-md text-body-md text-on-surface border-2 border-on-surface rounded-lg peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:-rotate-2 transition-all hover:bg-surface-variant">
+                                    10 Qs
+                                </div>
+</label>
+<label class="relative cursor-pointer">
+<input class="peer sr-only" name="count" type="radio" value="15"/>
+<div class="px-4 py-2 font-body-md text-body-md text-on-surface border-2 border-on-surface rounded-lg peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:-rotate-2 transition-all hover:bg-surface-variant">
+                                    15 Qs
+                                </div>
+</label>
+</div>
+</div>
+<!-- Timer Slider -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="timer">Time per Question</label>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-container px-2 py-1 rounded-sm rotate-2" id="timerValue">30s</span>
+</div>
+<input class="sketch-range w-full mt-2" id="timer" max="60" min="10" oninput="document.getElementById('timerValue').innerText = this.value + 's'" step="5" type="range" value="30"/>
+</div>
+<!-- Generate Button -->
+<div class="mt-8 pt-4">
+<button id="generate-btn" class="w-full py-4 px-6 text-center marker-fill font-headline-lg-mobile text-headline-lg-mobile text-on-primary-fixed cursor-pointer transition-all" type="button">
+                            GENERATE QUIZ <span class="material-symbols-outlined align-middle ml-2" data-icon="bolt">bolt</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface px-2 pb-safe h-20 rounded-t-xl border-t-2 border-on-surface/5 shadow-[0px_-4px_0px_0px_rgba(0,107,88,0.1)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 p-2 hover:opacity-100 transition-opacity" href="/">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 p-2 hover:opacity-100 transition-opacity" href="/lobby">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Lobby</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 p-2 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-sm text-label-sm mt-1">Rankings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 p-2 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+
+<script>
+  const generateBtn = document.getElementById('generate-btn');
+  const topicInput = document.getElementById('topic');
+  const timerInput = document.getElementById('timer');
+
+  // Verify auth immediately
+  const token = localStorage.getItem('quiz_token');
+  if (!token) {
+    alert('Please register/login on the homepage first!');
+    window.location.href = '/';
+  }
+
+  generateBtn.addEventListener('click', async () => {
+    const topic = topicInput.value.trim();
+    if (!topic) return alert('Please enter a quiz topic!');
+
+    const difficulty = document.querySelector('input[name="difficulty"]:checked').value;
+    const count = parseInt(document.querySelector('input[name="count"]:checked').value);
+    const timer = parseInt(timerInput.value);
+
+    try {
+      // Show loading state
+      generateBtn.disabled = true;
+      generateBtn.innerHTML = 'AI DRAWING QUESTIONS... <span class="material-symbols-outlined align-middle ml-2 animate-spin">refresh</span>';
+
+      // 1. Generate Quiz
+      const quizRes = await fetch('/api/quiz/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          topic,
+          difficulty,
+          questionCount: count,
+          timerPerQuestion: timer
+        })
+      });
+
+      const quizData = await quizRes.json();
+      if (!quizRes.ok) throw new Error(quizData.error?.message || 'Failed generating quiz');
+
+      const quizId = quizData.data.quizId;
+
+      // 2. Create Room
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+      const roomRes = await fetch('/api/rooms/create', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ quizId, mode })
+      });
+
+      const roomData = await roomRes.json();
+      if (!roomRes.ok) throw new Error(roomData.error?.message || 'Failed creating room');
+
+      // 3. Redirect
+      if (mode === 'single') {
+        window.location.href = `/quiz?roomId=${roomData.data.roomId}`;
+      } else {
+        window.location.href = `/lobby?roomId=${roomData.data.roomId}&code=${roomData.data.code}`;
+      }
+
+    } catch (err) {
+      alert(err.message);
+      // Reset button
+      generateBtn.disabled = false;
+      generateBtn.innerHTML = 'GENERATE QUIZ <span class="material-symbols-outlined align-middle ml-2" data-icon="bolt">bolt</span>';
+    }
+  });
+</script>
+</body></html>
